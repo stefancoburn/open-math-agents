@@ -8,15 +8,8 @@ import Mathlib
 
 open OMA.S_mo_273733
 
-namespace OMA.P_mo_273733
 
-theorem pf : Nat.primeFactors 935 = {5, 11, 17} := by
-  have h : (935 : ℕ) = 5 * 11 * 17 := by norm_num
-  rw [h, Nat.primeFactors_mul (by norm_num) (by norm_num),
-    Nat.primeFactors_mul (by norm_num) (by norm_num),
-    Nat.Prime.primeFactors (by norm_num), Nat.Prime.primeFactors (by norm_num),
-    Nat.Prime.primeFactors (by norm_num)]
-  decide
+theorem pf : Nat.primeFactors 935 = {5, 11, 17} := by decide +kernel
 
 theorem qsum :
     (∑ T ∈ (({5, 11, 17} : Finset ℕ).powerset.filter (fun T => T.Nonempty)),
@@ -38,12 +31,9 @@ theorem S_val : S 935 155 = -392 / 187 := by
   push_cast
   ring
 
-theorem main_disproof : ¬ (type_of% @OMA.S_mo_273733.main) := by
+theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_273733.main) := by
   intro h
   have h1 := h 935 155 (by norm_num) (by norm_num)
   rw [S_val, pf] at h1
   norm_num [abs_of_neg] at h1
 
-end OMA.P_mo_273733
-
-theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_273733.main) := OMA.P_mo_273733.main_disproof
